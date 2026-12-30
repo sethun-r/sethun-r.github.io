@@ -1,8 +1,7 @@
 (() => {
   'use strict';
 
-  const params = new URLSearchParams(window.location.search);
-  const username = (params.get('username') || 'octocat').replace(/^@/, '').trim() || 'octocat';
+  const username = window.gitskinsProfile?.username || 'sethun-r';
   const githubUrl = `https://github.com/${encodeURIComponent(username)}`;
   const source = () => document.querySelector('#details');
   const text = (node, fallback = '') => (node?.textContent || fallback).replace(/\s+/g, ' ').trim();
@@ -141,7 +140,7 @@
     const nav = el('nav', 'gs-motion-nav');
     nav.setAttribute('aria-label', 'Portfolio sections');
     const brand = anchor('', '#gs-motion-hero', 'gs-motion-brand');
-    brand.append(el('span', 'gs-motion-brand-mark', 'G'), el('span', '', name));
+    brand.append(el('span', 'gs-motion-brand-mark', name.charAt(0).toUpperCase()), el('span', '', name));
     const links = el('div', 'gs-motion-nav-links');
     [['Work', '#gs-motion-work'], ['About', '#gs-motion-about'], ['Contact', '#gs-motion-contact']].forEach(([label, href]) => {
       const link = anchor(label, href);
@@ -244,7 +243,7 @@
     root.append(contact);
 
     const footer = el('footer', 'gs-motion-footer');
-    footer.append(el('span', '', `© ${new Date().getFullYear()} ${name}`), document.createTextNode(' · Built from public GitHub work'));
+    footer.append(el('span', '', `© ${new Date().getFullYear()} ${name}`));
     root.append(footer);
 
     document.body.append(root);

@@ -33,20 +33,6 @@ body.motion-redesign-ready > main {
   display: none !important;
 }
 
-body.motion-redesign-ready [data-gitskins-credit] {
-  position: fixed !important;
-  z-index: 20 !important;
-  right: 18px !important;
-  left: auto !important;
-  bottom: 18px !important;
-  padding: 8px 12px !important;
-  border: 1px solid rgba(244, 247, 248, .2) !important;
-  background: rgba(7, 9, 13, .76) !important;
-  color: rgba(244, 247, 248, .72) !important;
-  font: 600 10px/1.2 Gotham, system-ui, sans-serif !important;
-  letter-spacing: .03em !important;
-  backdrop-filter: blur(16px) !important;
-}
 
 #gs-motion-redesign {
   position: relative;
@@ -718,7 +704,6 @@ body.motion-redesign-ready [data-gitskins-credit] {
   .gs-motion-metric strong { font-size: 18px; }
   .gs-motion-project { min-height: 242px; padding: 22px; }
   .gs-motion-about-stats { grid-template-columns: 1fr 1fr; }
-  body.motion-redesign-ready [data-gitskins-credit] { right: 10px !important; bottom: 10px !important; font-size: 9px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

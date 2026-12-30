@@ -1,39 +1,5 @@
-__  __  __
-\ \ \ \ \/
- \ \/\ \
-  \/  \/
+Sethun.R
+Systems and Desktop Software Engineer
 
-The humans.txt file explains the team, technology,
-and graphic assets behind this site humanstxt.org.
-
-_______________________________________________________________________________
-
-DESIGNER | デザイナー
-
-Hamish Williams
-Hand crafted design & web development
-
-Design tools:
-Figma
-Photoshop
-Blender
-
-twitter.com/hamishmw
-github.com/hamishmw
-
-_______________________________________________________________________________
-
-TECHNOLOGY | テクノロジー
-
-React
-Remix
-Three.js
-Framer Motion
-
-_______________________________________________________________________________
-
-FONTS | フォント
-
-Gotham
-IPA Gothic Regular
-Hiragino Kaku Gothic W8
+https://sethun-r.github.io/
+https://github.com/sethun-r
