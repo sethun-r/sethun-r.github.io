@@ -1,21 +1,13 @@
-# sethun-r's Motion Canvas portfolio
+# Sethun.R
 
-Run this folder with a static web server. The included profile.json preserves the GitHub profile and editorial content used in the GitSkins preview.
+[Portfolio](https://sethun-r.github.io/) · [Work](https://sethun-r.github.io/#work) · [About](https://sethun-r.github.io/#about) · [Contact](https://sethun-r.github.io/#contact)
 
-See THIRD_PARTY_NOTICES.md for creator credit and permission details. profile.json is a reference copy of that data; the site itself reads the profile embedded in index.html.
+I build desktop apps in Rust and C#. My featured projects are [DualSync](https://github.com/sethun-r/dualsync) and [Minazuki](https://github.com/sethun-r/Minazuki).
 
-## Preview it on your computer
+## Updating the portfolio
 
-Open a terminal in this folder and run:
+Edit the content and links in `index.html`, the layout and animations in `styles.css`, and the interactive controls in `portfolio.js`. The saved profile in `profile.json` is a reference copy.
 
-    npx serve .
+Run `python -m http.server 8000` in the repository folder to [preview locally](http://localhost:8000/). GitHub Pages publishes the root of `main` directly.
 
-Then open the address it prints. Double-clicking index.html often shows a blank page, because browsers block the scripts this site loads when it is opened as a file.
-
-## Put it online
-
-This is a static site with no build step. Drag the folder onto https://app.netlify.com/drop, or upload it to GitHub Pages, Cloudflare Pages or Vercel.
-
-## Updating it
-
-Your GitHub details were embedded when you downloaded this. To refresh them after your profile changes, download the portfolio again from GitSkins.
+[License](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

@@ -5,200 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111" />
     <meta name="color-scheme" content="dark light" />
-    <style>
-      @layer theme, base, components, layout;
-      @layer theme {
-        :root {
-          --black: oklch(0% 0 0);
-          --white: oklch(100% 0 0);
-          --bezierFastoutSlowin: cubic-bezier(0.4, 0, 0.2, 1);
-          --durationXS: 200ms;
-          --durationS: 300ms;
-          --durationM: 400ms;
-          --durationL: 600ms;
-          --durationXL: 800ms;
-          --systemFontStack:
-            system-ui, -apple-system, BlinkMacSystemFont, San Francisco, Roboto,
-            Segoe UI, Ubuntu, Helvetica Neue, sans-serif;
-          --fontStack: Gotham, var(--systemFontStack);
-          --monoFontStack:
-            ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-            Liberation Mono, Courier New, monospace;
-          --japaneseFontStack:
-            IPA Gothic, ヒラギノ角ゴ Pro W3, Hiragino Kaku Gothic Pro,
-            Hiragino Sans, Osaka, メイリオ, Meiryo, Segoe UI, sans-serif;
-          --fontWeightRegular: 400;
-          --fontWeightMedium: 500;
-          --fontWeightBold: 700;
-          --fontSizeH0: 8.75rem;
-          --fontSizeH1: 6.25rem;
-          --fontSizeH2: 3.625rem;
-          --fontSizeH3: 2.375rem;
-          --fontSizeH4: 1.75rem;
-          --fontSizeH5: 1.5rem;
-          --fontSizeBodyXL: 1.375rem;
-          --fontSizeBodyL: 1.25rem;
-          --fontSizeBodyM: 1.125rem;
-          --fontSizeBodyS: 1rem;
-          --fontSizeBodyXS: 0.875rem;
-          --lineHeightTitle: 1.1;
-          --lineHeightBody: 1.6;
-          --maxWidthS: 540px;
-          --maxWidthM: 720px;
-          --maxWidthL: 1096px;
-          --maxWidthXL: 1680px;
-          --spaceOuter: 64px;
-          --spaceXS: 4px;
-          --spaceS: 8px;
-          --spaceM: 16px;
-          --spaceL: 24px;
-          --spaceXL: 32px;
-          --space2XL: 48px;
-          --space3XL: 64px;
-          --space4XL: 96px;
-          --space5XL: 128px;
-          --zIndex0: 0;
-          --zIndex1: 4;
-          --zIndex2: 8;
-          --zIndex3: 16;
-          --zIndex4: 32;
-          --zIndex5: 64;
-        }
-        @media (max-width: 2080px) {
-          :root {
-            --fontSizeH0: 7.5rem;
-            --fontSizeH1: 5rem;
-          }
-        }
-        @media (max-width: 1680px) {
-          :root {
-            --maxWidthS: 480px;
-            --maxWidthM: 640px;
-            --maxWidthL: 1000px;
-            --maxWidthXL: 1100px;
-            --spaceOuter: 48px;
-            --fontSizeH0: 6.25rem;
-            --fontSizeH1: 4.375rem;
-            --fontSizeH2: 3.125rem;
-            --fontSizeH3: 2.25rem;
-            --fontSizeH4: 1.625rem;
-            --fontSizeH5: 1.375rem;
-          }
-        }
-        @media (max-width: 1040px) {
-          :root {
-            --fontSizeH0: 5rem;
-            --fontSizeH1: 3.75rem;
-            --fontSizeH2: 3rem;
-            --fontSizeH3: 2rem;
-            --fontSizeH4: 1.5rem;
-            --fontSizeH5: 1.25rem;
-          }
-        }
-        @media (max-width: 696px) {
-          :root {
-            --spaceOuter: 24px;
-            --fontSizeH0: 3.5rem;
-            --fontSizeH1: 2.5rem;
-            --fontSizeH2: 2.125rem;
-            --fontSizeH3: 1.75rem;
-            --fontSizeH4: 1.375rem;
-            --fontSizeH5: 1.125rem;
-            --fontSizeBodyL: 1.0625rem;
-            --fontSizeBodyM: 1rem;
-            --fontSizeBodyS: 0.875rem;
-          }
-        }
-        @media (max-width: 400px) {
-          :root {
-            --spaceOuter: 16px;
-            --fontSizeH0: 2.625rem;
-            --fontSizeH1: 2.375rem;
-            --fontSizeH2: 1.75rem;
-            --fontSizeH3: 1.5rem;
-            --fontSizeH4: 1.25rem;
-          }
-        }
-        [data-theme="dark"] {
-          --background: oklch(17.76% 0 0);
-          --backgroundLight: oklch(21.78% 0 0);
-          --primary: oklch(84.42% 0.19 202.24);
-          --accent: oklch(84.42% 0.19 202.24);
-          --error: oklch(65.91% 0.249 13.76);
-          --text: var(--white);
-          --textTitle: var(--text);
-          --textBody: color-mix(in lab, var(--text) 80%, transparent);
-          --textLight: color-mix(in lab, var(--text) 60%, transparent);
-        }
-        [data-theme="light"] {
-          --background: oklch(96.12% 0 0);
-          --backgroundLight: var(--white);
-          --primary: var(--black);
-          --accent: oklch(84.42% 0.19 202.24);
-          --error: oklch(63.17% 0.259 25.41);
-          --text: var(--black);
-          --textTitle: color-mix(in lab, var(--text) 90%, transparent);
-          --textBody: color-mix(in lab, var(--text) 75%, transparent);
-          --textLight: color-mix(in lab, var(--text) 55%, transparent);
-        }
-        @font-face {
-          font-family: Gotham;
-          font-weight: 400;
-          src: url(./assets/gotham-book-Bnaws0Ef.woff2)
-            format("woff2");
-          font-display: block;
-          font-style: normal;
-        }
-        @font-face {
-          font-family: Gotham;
-          font-weight: 400;
-          src: url(./assets/gotham-book-italic-Bm2IEtSK.woff2)
-            format("woff2");
-          font-display: block;
-          font-style: italic;
-        }
-        @font-face {
-          font-family: Gotham;
-          font-weight: 500;
-          src: url(./assets/gotham-medium-0VT3RO8I.woff2)
-            format("woff2");
-          font-display: block;
-          font-style: normal;
-        }
-        @font-face {
-          font-family: Gotham;
-          font-weight: 500;
-          src: url(./assets/gotham-medium-italic-Dok430ou.woff2)
-            format("woff2");
-          font-display: block;
-          font-style: italic;
-        }
-        @font-face {
-          font-family: Gotham;
-          font-weight: 700;
-          src: url(./assets/gotham-bold-D1kvQ7KV.woff2)
-            format("woff2");
-          font-display: block;
-          font-style: normal;
-        }
-        @font-face {
-          font-family: Gotham;
-          font-weight: 700;
-          src: url(./assets/gotham-bold-italic-C_msAlmW.woff2)
-            format("woff2");
-          font-display: block;
-          font-style: italic;
-        }
-        @font-face {
-          font-family: IPA Gothic;
-          font-weight: 400;
-          src: url(./assets/ipa-gothic-DimHCOud.woff2)
-            format("woff2");
-          font-display: swap;
-          font-style: normal;
-        }
-      }
-    </style>
     <title>Sethun.R | Systems and Desktop Software Engineer</title>
     <meta name="description" content="Systems developer building specialized Windows desktop tools, low-latency audio sync utilities, and interactive live wallpaper engines in Rust and C#." />
     <meta name="author" content="Sethun.R" />
@@ -216,30 +22,6 @@
     <meta name="twitter:title" content="Sethun.R | Systems and Desktop Software Engineer" />
     <meta name="twitter:description" content="Systems developer building specialized Windows desktop tools, low-latency audio sync utilities, and interactive live wallpaper engines in Rust and C#." />
     <meta name="twitter:image" content="https://sethun-r.github.io/social-image.png?v=sr1" />
-    <link
-      rel="stylesheet"
-      href="./assets/heading-DxmoR0-i.css"
-    />
-    <link
-      rel="stylesheet"
-      href="./assets/image-CQFqa4Pm.css"
-    />
-    <link
-      rel="stylesheet"
-      href="./assets/visually-hidden-DZKbrLgw.css"
-    />
-    <link
-      rel="stylesheet"
-      href="./assets/decoder-text-DSqD8fOZ.css"
-    />
-    <link
-      rel="stylesheet"
-      href="./assets/error-CmEnn51Q.css"
-    />
-    <link
-      rel="stylesheet"
-      href="./assets/root-3CgR45Fi.css"
-    />
     <link
       rel="preload"
       href="./assets/gotham-medium-0VT3RO8I.woff2"
@@ -265,36 +47,133 @@
     />
     <link rel="apple-touch-icon" href="./icon-256.png?v=sr1" sizes="256x256" />
     <link rel="author" href="./humans.txt" type="text/plain" />
-    <link
-      rel="stylesheet"
-      href="./assets/meta-CUrllC_C.css"
-    />
-    <link
-      rel="stylesheet"
-      href="./assets/divider-CJ0zz9kw.css"
-    />
-    <link
-      rel="stylesheet"
-      href="./assets/route-B0j0lWmR.css"
-    />
-    <link rel="stylesheet" href="./motion-redesign.css?v=sr1" />
-    <script>window.gitskinsProfile={"bio":"Systems developer building specialized Windows desktop tools, low-latency audio sync utilities, and interactive live wallpaper engines in Rust and C#.","name":"Sethun.R","streak":{"current":1,"longest":3,"totalDays":11},"company":null,"gitskins":{"goal":"get-hired","tone":"premium","content":{"cta":"Get in touch","role":"Systems and Desktop Software Engineer","skills":["Rust","C#","JavaScript","Python","PowerShell","Objective-C","HTML","CSS"],"longBio":"Specialized in Windows systems programming with Rust and C#. Focused on low-level system audio capture, network streaming with clock-synchronized playback, and interactive desktop environments. Projects emphasize responsive local controls, precise device synchronization, and clean desktop application architecture.","headline":"Building synchronized desktop audio streaming and interactive Windows software","projects":[{"url":"https://github.com/sethun-r/dualsync","forks":0,"stars":1,"title":"Synchronized Dual-Laptop Audio Streaming","summary":"Captures system audio via WASAPI loopback, streaming across Wi-Fi or Ethernet with clock-synchronized scheduling, channel routing, and auto-discovery.","language":"C#","repoName":"dualsync"},{"url":"https://github.com/sethun-r/Minazuki","forks":0,"stars":2,"title":"Interactive Windows Live Wallpaper Engine","summary":"Runs Windows live wallpapers with per-wallpaper mouse controls and interactive web project integration, built with Rust.","language":"Rust","repoName":"Minazuki"}],"shortBio":"Systems developer building specialized Windows desktop tools, low-latency audio sync utilities, and interactive live wallpaper engines in Rust and C#."}},"location":null,"avatarUrl":"https://avatars.githubusercontent.com/u/224702394?u=0000c380c7c8958afb60fff6191d9c301ab866a8&v=4","followers":2,"following":2,"languages":[{"name":"C#","color":"#7355dd","percentage":35},{"name":"Rust","color":"#dea584","percentage":32},{"name":"JavaScript","color":"#f1e05a","percentage":11},{"name":"Python","color":"#3572A5","percentage":6},{"name":"Objective-C","color":"#438eff","percentage":4},{"name":"CSS","color":"#663399","percentage":4},{"name":"HTML","color":"#e34c26","percentage":4},{"name":"PowerShell","color":"#012456","percentage":3}],"totalRepos":3,"totalStars":4,"websiteUrl":null,"pinnedRepos":[{"name":"dualsync","description":"Captures system audio via WASAPI loopback, streaming across Wi-Fi or Ethernet with clock-synchronized scheduling, channel routing, and auto-discovery.","stars":1,"forks":0,"language":"C#","url":"https://github.com/sethun-r/dualsync"},{"name":"Minazuki","description":"Runs Windows live wallpapers with per-wallpaper mouse controls and interactive web project integration, built with Rust.","stars":2,"forks":0,"language":"Rust","url":"https://github.com/sethun-r/Minazuki"}],"featuredRepos":[{"name":"dualsync","description":"Captures system audio via WASAPI loopback, streaming across Wi-Fi or Ethernet with clock-synchronized scheduling, channel routing, and auto-discovery.","stars":1,"forks":0,"language":"C#","url":"https://github.com/sethun-r/dualsync"},{"name":"Minazuki","description":"Runs Windows live wallpapers with per-wallpaper mouse controls and interactive web project integration, built with Rust.","stars":2,"forks":0,"language":"Rust","url":"https://github.com/sethun-r/Minazuki"}],"twitterUsername":null,"totalContributions":50,"contributionCalendar":{"weeks":[{"contributionDays":[{"date":"2025-12-28","contributionCount":0},{"date":"2025-12-29","contributionCount":0},{"date":"2025-12-30","contributionCount":0},{"date":"2025-12-31","contributionCount":0},{"date":"2026-01-01","contributionCount":0},{"date":"2026-01-02","contributionCount":0},{"date":"2026-01-03","contributionCount":0}]},{"contributionDays":[{"date":"2026-01-04","contributionCount":0},{"date":"2026-01-05","contributionCount":0},{"date":"2026-01-06","contributionCount":0},{"date":"2026-01-07","contributionCount":0},{"date":"2026-01-08","contributionCount":0},{"date":"2026-01-09","contributionCount":0},{"date":"2026-01-10","contributionCount":0}]},{"contributionDays":[{"date":"2026-01-11","contributionCount":0},{"date":"2026-01-12","contributionCount":0},{"date":"2026-01-13","contributionCount":0},{"date":"2026-01-14","contributionCount":0},{"date":"2026-01-15","contributionCount":0},{"date":"2026-01-16","contributionCount":0},{"date":"2026-01-17","contributionCount":0}]},{"contributionDays":[{"date":"2026-01-18","contributionCount":0},{"date":"2026-01-19","contributionCount":0},{"date":"2026-01-20","contributionCount":0},{"date":"2026-01-21","contributionCount":0},{"date":"2026-01-22","contributionCount":0},{"date":"2026-01-23","contributionCount":0},{"date":"2026-01-24","contributionCount":0}]},{"contributionDays":[{"date":"2026-01-25","contributionCount":0},{"date":"2026-01-26","contributionCount":0},{"date":"2026-01-27","contributionCount":0},{"date":"2026-01-28","contributionCount":0},{"date":"2026-01-29","contributionCount":0},{"date":"2026-01-30","contributionCount":0},{"date":"2026-01-31","contributionCount":0}]},{"contributionDays":[{"date":"2026-02-01","contributionCount":0},{"date":"2026-02-02","contributionCount":0},{"date":"2026-02-03","contributionCount":0},{"date":"2026-02-04","contributionCount":0},{"date":"2026-02-05","contributionCount":0},{"date":"2026-02-06","contributionCount":0},{"date":"2026-02-07","contributionCount":0}]},{"contributionDays":[{"date":"2026-02-08","contributionCount":0},{"date":"2026-02-09","contributionCount":0},{"date":"2026-02-10","contributionCount":0},{"date":"2026-02-11","contributionCount":0},{"date":"2026-02-12","contributionCount":0},{"date":"2026-02-13","contributionCount":0},{"date":"2026-02-14","contributionCount":0}]},{"contributionDays":[{"date":"2026-02-15","contributionCount":0},{"date":"2026-02-16","contributionCount":0},{"date":"2026-02-17","contributionCount":0},{"date":"2026-02-18","contributionCount":0},{"date":"2026-02-19","contributionCount":0},{"date":"2026-02-20","contributionCount":0},{"date":"2026-02-21","contributionCount":0}]},{"contributionDays":[{"date":"2026-02-22","contributionCount":0},{"date":"2026-02-23","contributionCount":0},{"date":"2026-02-24","contributionCount":0},{"date":"2026-02-25","contributionCount":0},{"date":"2026-02-26","contributionCount":0},{"date":"2026-02-27","contributionCount":0},{"date":"2026-02-28","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-01","contributionCount":0},{"date":"2026-03-02","contributionCount":0},{"date":"2026-03-03","contributionCount":0},{"date":"2026-03-04","contributionCount":0},{"date":"2026-03-05","contributionCount":0},{"date":"2026-03-06","contributionCount":0},{"date":"2026-03-07","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-08","contributionCount":0},{"date":"2026-03-09","contributionCount":0},{"date":"2026-03-10","contributionCount":0},{"date":"2026-03-11","contributionCount":0},{"date":"2026-03-12","contributionCount":0},{"date":"2026-03-13","contributionCount":0},{"date":"2026-03-14","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-15","contributionCount":0},{"date":"2026-03-16","contributionCount":0},{"date":"2026-03-17","contributionCount":0},{"date":"2026-03-18","contributionCount":0},{"date":"2026-03-19","contributionCount":0},{"date":"2026-03-20","contributionCount":0},{"date":"2026-03-21","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-22","contributionCount":0},{"date":"2026-03-23","contributionCount":0},{"date":"2026-03-24","contributionCount":0},{"date":"2026-03-25","contributionCount":0},{"date":"2026-03-26","contributionCount":0},{"date":"2026-03-27","contributionCount":0},{"date":"2026-03-28","contributionCount":0}]},{"contributionDays":[{"date":"2026-03-29","contributionCount":0},{"date":"2026-03-30","contributionCount":0},{"date":"2026-03-31","contributionCount":0},{"date":"2026-04-01","contributionCount":0},{"date":"2026-04-02","contributionCount":0},{"date":"2026-04-03","contributionCount":0},{"date":"2026-04-04","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-05","contributionCount":0},{"date":"2026-04-06","contributionCount":0},{"date":"2026-04-07","contributionCount":0},{"date":"2026-04-08","contributionCount":0},{"date":"2026-04-09","contributionCount":0},{"date":"2026-04-10","contributionCount":0},{"date":"2026-04-11","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-12","contributionCount":0},{"date":"2026-04-13","contributionCount":0},{"date":"2026-04-14","contributionCount":0},{"date":"2026-04-15","contributionCount":0},{"date":"2026-04-16","contributionCount":0},{"date":"2026-04-17","contributionCount":0},{"date":"2026-04-18","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-19","contributionCount":0},{"date":"2026-04-20","contributionCount":0},{"date":"2026-04-21","contributionCount":0},{"date":"2026-04-22","contributionCount":0},{"date":"2026-04-23","contributionCount":0},{"date":"2026-04-24","contributionCount":0},{"date":"2026-04-25","contributionCount":0}]},{"contributionDays":[{"date":"2026-04-26","contributionCount":0},{"date":"2026-04-27","contributionCount":0},{"date":"2026-04-28","contributionCount":0},{"date":"2026-04-29","contributionCount":0},{"date":"2026-04-30","contributionCount":0},{"date":"2026-05-01","contributionCount":0},{"date":"2026-05-02","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-03","contributionCount":0},{"date":"2026-05-04","contributionCount":0},{"date":"2026-05-05","contributionCount":0},{"date":"2026-05-06","contributionCount":0},{"date":"2026-05-07","contributionCount":0},{"date":"2026-05-08","contributionCount":0},{"date":"2026-05-09","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-10","contributionCount":0},{"date":"2026-05-11","contributionCount":0},{"date":"2026-05-12","contributionCount":0},{"date":"2026-05-13","contributionCount":0},{"date":"2026-05-14","contributionCount":0},{"date":"2026-05-15","contributionCount":0},{"date":"2026-05-16","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-17","contributionCount":0},{"date":"2026-05-18","contributionCount":0},{"date":"2026-05-19","contributionCount":0},{"date":"2026-05-20","contributionCount":0},{"date":"2026-05-21","contributionCount":0},{"date":"2026-05-22","contributionCount":0},{"date":"2026-05-23","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-24","contributionCount":0},{"date":"2026-05-25","contributionCount":0},{"date":"2026-05-26","contributionCount":0},{"date":"2026-05-27","contributionCount":0},{"date":"2026-05-28","contributionCount":0},{"date":"2026-05-29","contributionCount":0},{"date":"2026-05-30","contributionCount":0}]},{"contributionDays":[{"date":"2026-05-31","contributionCount":0},{"date":"2026-06-01","contributionCount":0},{"date":"2026-06-02","contributionCount":0},{"date":"2026-06-03","contributionCount":0},{"date":"2026-06-04","contributionCount":0},{"date":"2026-06-05","contributionCount":0},{"date":"2026-06-06","contributionCount":0}]},{"contributionDays":[{"date":"2026-06-07","contributionCount":0},{"date":"2026-06-08","contributionCount":0},{"date":"2026-06-09","contributionCount":0},{"date":"2026-06-10","contributionCount":0},{"date":"2026-06-11","contributionCount":0},{"date":"2026-06-12","contributionCount":0},{"date":"2026-06-13","contributionCount":0}]},{"contributionDays":[{"date":"2026-06-14","contributionCount":0},{"date":"2026-06-15","contributionCount":0},{"date":"2026-06-16","contributionCount":0},{"date":"2026-06-17","contributionCount":0},{"date":"2026-06-18","contributionCount":0},{"date":"2026-06-19","contributionCount":0},{"date":"2026-06-20","contributionCount":0}]},{"contributionDays":[{"date":"2026-06-21","contributionCount":0},{"date":"2026-06-22","contributionCount":0},{"date":"2026-06-23","contributionCount":0},{"date":"2026-06-24","contributionCount":0},{"date":"2026-06-25","contributionCount":0},{"date":"2026-06-26","contributionCount":0},{"date":"2026-06-27","contributionCount":0}]},{"contributionDays":[{"date":"2026-06-28","contributionCount":0},{"date":"2026-06-29","contributionCount":0},{"date":"2026-06-30","contributionCount":0},{"date":"2026-07-01","contributionCount":0},{"date":"2026-07-02","contributionCount":0},{"date":"2026-07-03","contributionCount":0},{"date":"2026-07-04","contributionCount":0}]},{"contributionDays":[{"date":"2026-07-05","contributionCount":0},{"date":"2026-07-06","contributionCount":0},{"date":"2026-07-07","contributionCount":0},{"date":"2026-07-08","contributionCount":0},{"date":"2026-07-09","contributionCount":0},{"date":"2026-07-10","contributionCount":0},{"date":"2026-07-11","contributionCount":0}]},{"contributionDays":[{"date":"2026-07-12","contributionCount":0},{"date":"2026-07-13","contributionCount":0},{"date":"2026-07-14","contributionCount":0},{"date":"2026-07-15","contributionCount":0},{"date":"2026-07-16","contributionCount":0},{"date":"2026-07-17","contributionCount":0},{"date":"2026-07-18","contributionCount":0}]},{"contributionDays":[{"date":"2026-07-19","contributionCount":0},{"date":"2026-07-20","contributionCount":0},{"date":"2026-07-21","contributionCount":0},{"date":"2026-07-22","contributionCount":0},{"date":"2026-07-23","contributionCount":0},{"date":"2026-07-24","contributionCount":0},{"date":"2026-07-25","contributionCount":0}]},{"contributionDays":[{"date":"2026-07-26","contributionCount":0},{"date":"2026-07-27","contributionCount":0},{"date":"2026-07-28","contributionCount":0},{"date":"2026-07-29","contributionCount":0},{"date":"2026-07-30","contributionCount":0},{"date":"2026-07-31","contributionCount":0},{"date":"2026-08-01","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-02","contributionCount":0},{"date":"2026-08-03","contributionCount":0},{"date":"2026-08-04","contributionCount":0},{"date":"2026-08-05","contributionCount":0},{"date":"2026-08-06","contributionCount":0},{"date":"2026-08-07","contributionCount":0},{"date":"2026-08-08","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-09","contributionCount":0},{"date":"2026-08-10","contributionCount":0},{"date":"2026-08-11","contributionCount":0},{"date":"2026-08-12","contributionCount":0},{"date":"2026-08-13","contributionCount":0},{"date":"2026-08-14","contributionCount":0},{"date":"2026-08-15","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-16","contributionCount":0},{"date":"2026-08-17","contributionCount":0},{"date":"2026-08-18","contributionCount":0},{"date":"2026-08-19","contributionCount":0},{"date":"2026-08-20","contributionCount":0},{"date":"2026-08-21","contributionCount":0},{"date":"2026-08-22","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-23","contributionCount":0},{"date":"2026-08-24","contributionCount":0},{"date":"2026-08-25","contributionCount":0},{"date":"2026-08-26","contributionCount":0},{"date":"2026-08-27","contributionCount":0},{"date":"2026-08-28","contributionCount":0},{"date":"2026-08-29","contributionCount":0}]},{"contributionDays":[{"date":"2026-08-30","contributionCount":0},{"date":"2026-08-31","contributionCount":0},{"date":"2026-09-01","contributionCount":0},{"date":"2026-09-02","contributionCount":0},{"date":"2026-09-03","contributionCount":0},{"date":"2026-09-04","contributionCount":0},{"date":"2026-09-05","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-06","contributionCount":0},{"date":"2026-09-07","contributionCount":0},{"date":"2026-09-08","contributionCount":0},{"date":"2026-09-09","contributionCount":0},{"date":"2026-09-10","contributionCount":0},{"date":"2026-09-11","contributionCount":0},{"date":"2026-09-12","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-13","contributionCount":0},{"date":"2026-09-14","contributionCount":0},{"date":"2026-09-15","contributionCount":0},{"date":"2026-09-16","contributionCount":0},{"date":"2026-09-17","contributionCount":0},{"date":"2026-09-18","contributionCount":0},{"date":"2026-09-19","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-20","contributionCount":0},{"date":"2026-09-21","contributionCount":0},{"date":"2026-09-22","contributionCount":0},{"date":"2026-09-23","contributionCount":0},{"date":"2026-09-24","contributionCount":0},{"date":"2026-09-25","contributionCount":0},{"date":"2026-09-26","contributionCount":0}]},{"contributionDays":[{"date":"2026-09-27","contributionCount":0},{"date":"2026-09-28","contributionCount":0},{"date":"2026-09-29","contributionCount":0},{"date":"2026-09-30","contributionCount":0},{"date":"2026-10-01","contributionCount":0},{"date":"2026-10-02","contributionCount":0},{"date":"2026-10-03","contributionCount":0}]},{"contributionDays":[{"date":"2026-10-04","contributionCount":0},{"date":"2026-10-05","contributionCount":0},{"date":"2026-10-06","contributionCount":0},{"date":"2026-10-07","contributionCount":0},{"date":"2026-10-08","contributionCount":0},{"date":"2026-10-09","contributionCount":0},{"date":"2026-10-10","contributionCount":0}]},{"contributionDays":[{"date":"2026-10-11","contributionCount":0},{"date":"2026-10-12","contributionCount":0},{"date":"2026-10-13","contributionCount":0},{"date":"2026-10-14","contributionCount":0},{"date":"2026-10-15","contributionCount":0},{"date":"2026-10-16","contributionCount":0},{"date":"2026-10-17","contributionCount":0}]},{"contributionDays":[{"date":"2026-10-18","contributionCount":0},{"date":"2026-10-19","contributionCount":5},{"date":"2026-10-20","contributionCount":0},{"date":"2026-10-21","contributionCount":0},{"date":"2026-10-22","contributionCount":6},{"date":"2026-10-23","contributionCount":0},{"date":"2026-10-24","contributionCount":0}]},{"contributionDays":[{"date":"2026-10-25","contributionCount":0},{"date":"2026-10-26","contributionCount":0},{"date":"2026-10-27","contributionCount":0},{"date":"2026-10-28","contributionCount":0},{"date":"2026-10-29","contributionCount":0},{"date":"2026-10-30","contributionCount":0},{"date":"2026-10-31","contributionCount":0}]},{"contributionDays":[{"date":"2026-11-01","contributionCount":0},{"date":"2026-11-02","contributionCount":0},{"date":"2026-11-03","contributionCount":0},{"date":"2026-11-04","contributionCount":0},{"date":"2026-11-05","contributionCount":0},{"date":"2026-11-06","contributionCount":0},{"date":"2026-11-07","contributionCount":0}]},{"contributionDays":[{"date":"2026-11-08","contributionCount":0},{"date":"2026-11-09","contributionCount":0},{"date":"2026-11-10","contributionCount":0},{"date":"2026-11-11","contributionCount":0},{"date":"2026-11-12","contributionCount":0},{"date":"2026-11-13","contributionCount":0},{"date":"2026-11-14","contributionCount":0}]},{"contributionDays":[{"date":"2026-11-15","contributionCount":0},{"date":"2026-11-16","contributionCount":0},{"date":"2026-11-17","contributionCount":0},{"date":"2026-11-18","contributionCount":0},{"date":"2026-11-19","contributionCount":0},{"date":"2026-11-20","contributionCount":0},{"date":"2026-11-21","contributionCount":0}]},{"contributionDays":[{"date":"2026-11-22","contributionCount":0},{"date":"2026-11-23","contributionCount":0},{"date":"2026-11-24","contributionCount":0},{"date":"2026-11-25","contributionCount":0},{"date":"2026-11-26","contributionCount":0},{"date":"2026-11-27","contributionCount":0},{"date":"2026-11-28","contributionCount":0}]},{"contributionDays":[{"date":"2026-11-29","contributionCount":3},{"date":"2026-11-30","contributionCount":0},{"date":"2026-12-01","contributionCount":0},{"date":"2026-12-02","contributionCount":0},{"date":"2026-12-03","contributionCount":0},{"date":"2026-12-04","contributionCount":0},{"date":"2026-12-05","contributionCount":0}]},{"contributionDays":[{"date":"2026-12-06","contributionCount":0},{"date":"2026-12-07","contributionCount":0},{"date":"2026-12-08","contributionCount":0},{"date":"2026-12-09","contributionCount":0},{"date":"2026-12-10","contributionCount":0},{"date":"2026-12-11","contributionCount":0},{"date":"2026-12-12","contributionCount":2}]},{"contributionDays":[{"date":"2026-12-13","contributionCount":0},{"date":"2026-12-14","contributionCount":0},{"date":"2026-12-15","contributionCount":0},{"date":"2026-12-16","contributionCount":5},{"date":"2026-12-17","contributionCount":2},{"date":"2026-12-18","contributionCount":0},{"date":"2026-12-19","contributionCount":0}]},{"contributionDays":[{"date":"2026-12-20","contributionCount":0},{"date":"2026-12-21","contributionCount":0},{"date":"2026-12-22","contributionCount":10},{"date":"2026-12-23","contributionCount":7},{"date":"2026-12-24","contributionCount":6},{"date":"2026-12-25","contributionCount":0},{"date":"2026-12-26","contributionCount":0}]},{"contributionDays":[{"date":"2026-12-27","contributionCount":2},{"date":"2026-12-28","contributionCount":0},{"date":"2026-12-29","contributionCount":0},{"date":"2026-12-30","contributionCount":2}]}]},"username":"sethun-r"};</script>
-    <script defer src="./profile-adapter.js?v=sr1"></script>
-    <script defer src="./motion-redesign.js?v=sr1"></script>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./portfolio.js" defer></script>
   </head>
-  <body data-theme="dark">
-    <a class="_hidden_1mhmf_2 _skip_j3vhn_12" data-hidden="false"
-       data-show-on-focus="true" href="#gs-motion-work">Skip to main content</a>
-    <noscript>
-      <main id="gs-motion-work" class="gs-motion-section">
-        <h1>Sethun.R</h1>
-        <p>Systems developer building specialized Windows desktop tools, low-latency audio sync utilities, and interactive live wallpaper engines in Rust and C#.</p>
-        <nav class="gs-motion-hero-actions" aria-label="GitHub projects">
-          <a class="gs-motion-button" href="https://github.com/sethun-r/dualsync">dualsync</a>
-          <a class="gs-motion-button" href="https://github.com/sethun-r/Minazuki">Minazuki</a>
-          <a class="gs-motion-button primary" href="https://github.com/sethun-r">Open GitHub</a>
-        </nav>
+  <body>
+    <a class="skip-link" href="#work">Skip to main content</a>
+    <div id="portfolio">
+      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="filters">
+        <defs>
+          <filter id="displace" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.024" numOctaves="3" seed="7" result="noise">
+              <animate attributeName="baseFrequency" dur="16s" values="0.012 0.024;0.018 0.012;0.01 0.02;0.012 0.024" repeatCount="indefinite"></animate>
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="B"></feDisplacementMap>
+          </filter>
+        </defs>
+      </svg>
+      <div class="progress" aria-hidden="true"><i></i></div>
+      <nav class="nav" aria-label="Portfolio sections">
+        <a class="brand" href="#home" aria-label="Sethun.R home">
+          <span class="brand-mark">S</span>
+          <span>Sethun.R</span>
+        </a>
+        <div class="nav-links">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="motion-toggle" hidden type="button" aria-pressed="true" aria-label="Toggle portfolio motion">Motion</button>
+      </nav>
+      <main>
+        <section class="section hero" id="home" aria-labelledby="title">
+          <div class="ambient" aria-hidden="true">
+            <img src="https://avatars.githubusercontent.com/u/224702394?u=0000c380c7c8958afb60fff6191d9c301ab866a8&amp;v=4" alt="">
+            <span class="ambient-orb"></span>
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow">SETHUN.R</p>
+            <h1 id="title">
+              <span>Building</span>
+              <span>+ C#</span>
+            </h1>
+            <div class="hero-details">
+              <span>Building at @sethun-r</span>
+              <span>C# · Rust · JavaScript · Python</span>
+            </div>
+            <div class="hero-actions">
+              <a class="button primary" href="#work">Explore the work</a>
+              <a class="button" href="https://github.com/sethun-r">Open GitHub</a>
+            </div>
+          </div>
+          <div class="hero-rule" aria-hidden="true"></div>
+          <a class="scroll-cue" href="#work" aria-label="Scroll to selected work">Scroll</a>
+        </section>
+        <section class="section" id="work" aria-labelledby="work-title">
+          <div class="section-heading">
+            <h2 id="work-title">Selected work.</h2>
+            <p>A living selection of repositories, experiments, and shipped ideas. Follow the signal back to the source.</p>
+          </div>
+          <div class="project-grid">
+            <a class="project" href="https://github.com/sethun-r/dualsync" aria-label="Open dualsync repository">
+              <div class="project-top">
+                <span class="project-index">01</span>
+                <span class="project-language">C#</span>
+              </div>
+              <h3>dualsync</h3>
+              <p>Captures system audio via WASAPI loopback, streaming across Wi-Fi or Ethernet with clock-synchronized scheduling, channel routing, and auto-discovery.</p>
+              <div class="project-footer">View repository</div>
+            </a>
+            <a class="project" href="https://github.com/sethun-r/Minazuki" aria-label="Open Minazuki repository">
+              <div class="project-top">
+                <span class="project-index">02</span>
+                <span class="project-language">Rust</span>
+              </div>
+              <h3>Minazuki</h3>
+              <p>Runs Windows live wallpapers with per-wallpaper mouse controls and interactive web project integration, built with Rust.</p>
+              <div class="project-footer">View repository</div>
+            </a>
+          </div>
+        </section>
+        <section class="section about" id="about" aria-labelledby="about-title">
+          <div class="about-heading">
+            <p class="kicker">The person behind the work</p>
+            <h2 id="about-title">Built in public.</h2>
+          </div>
+          <div class="about-copy">
+            <p>Specialized in Windows systems programming with Rust and C#. Focused on low-level system audio capture, network streaming with clock-synchronized playback, and interactive desktop environments. Projects emphasize responsive local controls, precise device synchronization, and clean desktop application architecture.</p>
+            <p>The public work is the best way to understand how Sethun.R thinks, builds, and ships.</p>
+            <div class="about-grid">
+              <span class="chip">C#</span>
+              <span class="chip">Rust</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Python</span>
+              <span class="chip">Objective-C</span>
+              <span class="chip">CSS</span>
+              <span class="chip">HTML</span>
+              <span class="chip">PowerShell</span>
+            </div>
+            <div class="about-stats">
+              <div class="about-stat"><strong>3</strong>
+                <span>Repositories</span>
+              </div>
+              <div class="about-stat"><strong>4</strong>
+                <span>Stars</span>
+              </div>
+              <div class="about-stat"><strong>2</strong>
+                <span>Followers</span>
+              </div>
+              <div class="about-stat"><strong>2</strong>
+                <span>Projects shown</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
+          <div class="contact-copy">
+            <p class="kicker">What is next</p>
+            <h2 id="contact-title">Keep the signal moving.</h2>
+            <p>Explore more from Sethun.R, follow the next idea, or open a conversation on GitHub.</p>
+          </div>
+          <div class="contact-row">
+            <a class="button primary" href="https://github.com/sethun-r">Visit @sethun-r</a>
+          </div>
+        </section>
       </main>
-    </noscript>
+      <footer class="footer">
+        <span>© <time id="year">2026</time> Sethun.R</span>
+      </footer>
+    </div>
   </body>
 </html>

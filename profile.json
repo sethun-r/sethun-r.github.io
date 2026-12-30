@@ -7,47 +7,6 @@
     "totalDays": 11
   },
   "company": null,
-  "gitskins": {
-    "goal": "get-hired",
-    "tone": "premium",
-    "content": {
-      "cta": "Get in touch",
-      "role": "Systems and Desktop Software Engineer",
-      "skills": [
-        "Rust",
-        "C#",
-        "JavaScript",
-        "Python",
-        "PowerShell",
-        "Objective-C",
-        "HTML",
-        "CSS"
-      ],
-      "longBio": "Specialized in Windows systems programming with Rust and C#. Focused on low-level system audio capture, network streaming with clock-synchronized playback, and interactive desktop environments. Projects emphasize responsive local controls, precise device synchronization, and clean desktop application architecture.",
-      "headline": "Building synchronized desktop audio streaming and interactive Windows software",
-      "projects": [
-        {
-          "url": "https://github.com/sethun-r/dualsync",
-          "forks": 0,
-          "stars": 1,
-          "title": "Synchronized Dual-Laptop Audio Streaming",
-          "summary": "Captures system audio via WASAPI loopback, streaming across Wi-Fi or Ethernet with clock-synchronized scheduling, channel routing, and auto-discovery.",
-          "language": "C#",
-          "repoName": "dualsync"
-        },
-        {
-          "url": "https://github.com/sethun-r/Minazuki",
-          "forks": 0,
-          "stars": 2,
-          "title": "Interactive Windows Live Wallpaper Engine",
-          "summary": "Runs Windows live wallpapers with per-wallpaper mouse controls and interactive web project integration, built with Rust.",
-          "language": "Rust",
-          "repoName": "Minazuki"
-        }
-      ],
-      "shortBio": "Systems developer building specialized Windows desktop tools, low-latency audio sync utilities, and interactive live wallpaper engines in Rust and C#."
-    }
-  },
   "location": null,
   "avatarUrl": "https://avatars.githubusercontent.com/u/224702394?u=0000c380c7c8958afb60fff6191d9c301ab866a8&v=4",
   "followers": 2,
@@ -1823,5 +1782,42 @@
       }
     ]
   },
-  "username": "sethun-r"
+  "username": "sethun-r",
+  "portfolio": {
+    "cta": "Get in touch",
+    "role": "Systems and Desktop Software Engineer",
+    "skills": [
+      "Rust",
+      "C#",
+      "JavaScript",
+      "Python",
+      "PowerShell",
+      "Objective-C",
+      "HTML",
+      "CSS"
+    ],
+    "longBio": "Specialized in Windows systems programming with Rust and C#. Focused on low-level system audio capture, network streaming with clock-synchronized playback, and interactive desktop environments. Projects emphasize responsive local controls, precise device synchronization, and clean desktop application architecture.",
+    "headline": "Building synchronized desktop audio streaming and interactive Windows software",
+    "projects": [
+      {
+        "url": "https://github.com/sethun-r/dualsync",
+        "forks": 0,
+        "stars": 1,
+        "title": "Synchronized Dual-Laptop Audio Streaming",
+        "summary": "Captures system audio via WASAPI loopback, streaming across Wi-Fi or Ethernet with clock-synchronized scheduling, channel routing, and auto-discovery.",
+        "language": "C#",
+        "repoName": "dualsync"
+      },
+      {
+        "url": "https://github.com/sethun-r/Minazuki",
+        "forks": 0,
+        "stars": 2,
+        "title": "Interactive Windows Live Wallpaper Engine",
+        "summary": "Runs Windows live wallpapers with per-wallpaper mouse controls and interactive web project integration, built with Rust.",
+        "language": "Rust",
+        "repoName": "Minazuki"
+      }
+    ],
+    "shortBio": "Systems developer building specialized Windows desktop tools, low-latency audio sync utilities, and interactive live wallpaper engines in Rust and C#."
+  }
 }
