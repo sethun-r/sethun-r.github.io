@@ -1,6 +1,6 @@
 # Sethun.R
 
-[Portfolio](https://sethun-r.github.io/) · [Work](https://sethun-r.github.io/#work) · [About](https://sethun-r.github.io/#about) · [Contact](https://sethun-r.github.io/#contact)
+[Portfolio](https://sethun-r.github.io/) · [Work](https://sethun-r.github.io/?section=work) · [About](https://sethun-r.github.io/?section=about) · [Contact](https://sethun-r.github.io/?section=contact)
 
 I build desktop apps in Rust and C#. My featured projects are [DualSync](https://github.com/sethun-r/dualsync) and [Minazuki](https://github.com/sethun-r/Minazuki).
 
