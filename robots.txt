@@ -1,3 +1,1 @@
 User-agent: *
-Allow: /
-Sitemap: https://sethun-r.github.io/sitemap.xml

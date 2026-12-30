@@ -1,19 +1,21 @@
-# Sethun.R
+# sethun-r's Motion Canvas portfolio
 
-[View the portfolio](https://sethun-r.github.io/)
+Run this folder with a static web server. The included profile.json preserves the GitHub profile and editorial content used in the GitSkins preview.
 
-I build desktop apps in Rust and C#. [DualSync](https://github.com/sethun-r/dualsync) synchronizes audio between two laptops. [Minazuki](https://github.com/sethun-r/Minazuki) runs interactive live wallpapers on Windows and macOS.
+See THIRD_PARTY_NOTICES.md for creator credit and permission details. profile.json is a reference copy of that data; the site itself reads the profile embedded in index.html.
 
-## Edit the portfolio
+## Preview it on your computer
 
-- Update the bio, projects and links in `index.html`.
-- Change colors, typography and layouts in `motion-redesign.css`.
-- Adjust motion and GitHub stats in `motion-redesign.js`. The page shows saved counts if the public API is unavailable.
+Open a terminal in this folder and run:
 
-## Preview and publish
+    npx serve .
 
-Run `python -m http.server 8000` from this folder and open [localhost](http://localhost:8000/). GitHub Pages serves the root of `main` without a build step.
+Then open the address it prints. Double-clicking index.html often shows a blank page, because browsers block the scripts this site loads when it is opened as a file.
 
-## Credits
+## Put it online
 
-Adapted from GitSkins Motion Studio and the [portfolio by Hamish Williams](https://github.com/HamishMW/portfolio). See [third-party notices](THIRD_PARTY_NOTICES.md) and the [original license](LICENSE.md).
+This is a static site with no build step. Drag the folder onto https://app.netlify.com/drop, or upload it to GitHub Pages, Cloudflare Pages or Vercel.
+
+## Updating it
+
+Your GitHub details were embedded when you downloaded this. To refresh them after your profile changes, download the portfolio again from GitSkins.
