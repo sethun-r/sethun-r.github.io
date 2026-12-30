@@ -24,17 +24,12 @@
   const toggle = document.querySelector('.motion-toggle');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const preference = 'portfolio-motion-enabled';
-  const effects = document.querySelector('.filters');
   const projects = document.querySelectorAll('.project');
   const progress = document.querySelector('.progress i');
   const links = [...document.querySelectorAll('.nav-links a')];
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
-  const avatar = document.querySelector('.ambient img');
 
   document.getElementById('year').textContent = new Date().getFullYear();
-  const localAvatar = () => { avatar.src = './static/avatar.jpg'; };
-  if (avatar.complete && !avatar.naturalWidth) localAvatar();
-  else avatar.addEventListener('error', localAvatar, { once: true });
 
   toggle.hidden = false;
   openBookmark();
@@ -60,10 +55,9 @@
   function setMotion(on) {
     enabled = on;
     document.body.classList.toggle('no-motion', !on);
+    document.body.classList.toggle('motion-enabled', on);
     toggle.setAttribute('aria-pressed', String(on));
-    if (on) effects.unpauseAnimations?.();
-    else {
-      effects.pauseAnimations?.();
+    if (!on) {
       projects.forEach(card => card.classList.remove('awaiting-reveal'));
     }
   }
@@ -100,7 +94,12 @@
     sections.forEach((section, index) => {
       if (section.getBoundingClientRect().top <= innerHeight * 0.38) current = index;
     });
-    if (scrollY >= max - 1) current = links.length - 1;
+    if (scrollY >= max - 1) {
+      const about = document.getElementById('about');
+      const atAbout = history.state?.section === 'about' &&
+        about.getBoundingClientRect().top >= document.querySelector('header').offsetHeight - 1;
+      current = atAbout ? sections.indexOf(about) : links.length - 1;
+    }
     links.forEach((link, index) => {
       if (index === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
